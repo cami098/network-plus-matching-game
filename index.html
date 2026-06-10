@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Network+ Matching · N10-009 Study</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Network+ Matching</h1>
+    <p class="subtitle">CompTIA N10-009 study drills</p>
+  </header>
+
+  <main>
+    <!-- Mode select ============================================ -->
+    <section id="mode-screen">
+      <p style="color: var(--text-dim); font-size: 0.9rem; margin-top: 0;">
+        Pick a drill. Each round shuffles 8 random pairs from the bank. Your best
+        score per mode is saved locally.
+      </p>
+      <div id="mode-grid" class="mode-grid"></div>
+      <div style="text-align: center; margin-top: 20px;">
+        <button id="btn-reset-best" class="btn ghost" type="button">Reset personal bests</button>
+      </div>
+    </section>
+
+    <!-- Game ================================================== -->
+    <section id="game-screen" style="display: none;">
+      <div class="hud">
+        <div class="hud-item">
+          Matched
+          <strong id="hud-matched">0 / 0</strong>
+        </div>
+        <div class="hud-item">
+          Accuracy
+          <strong id="hud-accuracy">100%</strong>
+        </div>
+        <div class="hud-item">
+          Time
+          <strong id="hud-time">0:00</strong>
+        </div>
+        <button id="btn-quit" class="btn ghost" type="button">Quit</button>
+      </div>
+
+      <h2 id="game-title" style="text-align:center; margin: 8px 0; font-size: 1rem; color: var(--text-dim);"></h2>
+      <div id="status"></div>
+
+      <div class="board">
+        <div class="column-header" id="left-header">Left</div>
+        <div class="column-header" id="right-header">Right</div>
+        <div id="left-col" style="display: contents;"></div>
+        <div id="right-col" style="display: contents;"></div>
+      </div>
+    </section>
+
+    <!-- Results =============================================== -->
+    <section id="results-screen" style="display: none;">
+      <div class="results">
+        <h2 id="result-title">Round complete.</h2>
+        <p class="stat"><span id="result-mode"></span></p>
+        <p class="stat">Time <strong id="result-time"></strong></p>
+        <p class="stat">Accuracy <strong id="result-accuracy"></strong></p>
+        <p class="stat" id="result-attempts" style="font-size: 0.85rem;"></p>
+        <div class="actions">
+          <button id="btn-replay" class="btn" type="button">Play again</button>
+          <button id="btn-back" class="btn ghost" type="button">Pick another mode</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Built for cert prep · open <code>index.html</code> in any browser
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
